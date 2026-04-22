@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="stylle.css">
+    <title>Portfólio - Rakelly</title>
+</head>
+<style>
+    /* Esconde a div que o Google usa para injetar os links azuis */
+    #google_translate_element, 
+    .skiptranslate.goog-te-gadget {
+        display: none !important;
+    }
+
+    /* Esconde a barra cinza superior e o iframe do Google */
+    .goog-te-banner-frame.skiptranslate, 
+    .goog-te-banner-frame,
+    #goog-gt-tt, 
+    .goog-te-balloon-frame {
+        display: none !important;
+    }
+
+    /* Impede que o Google empurre seu site para baixo */
+    body {
+        top: 0px !important;
+        position: static !important;
+    }
+
+    /* Estilizando o SEU seletor para combinar com o fundo escuro do seu site */
+    #language_selector {
+        background-color: #0f1624; /* Cor escura do seu nav */
+        color: white;             /* Texto branco para ler bem */
+        padding: 5px 10px;
+        border: 1px solid #4285F4;
+        border-radius: 5px;
+        font-size: 14px;
+        cursor: pointer;
+        outline: none;
+    }
+
+    #language_selector option {
+        background-color: #0f1624;
+        color: white;
+    }
+</style>
+  
+<body>
+    <main class="container">
+        <header class="cabecalho">
+            <nav class="cabecalho-flex">
+                <li>Projetos</li>
+                <li>Tecnologias</li>
+                <li>Sobre mim</li>
+
+
+
+<select id="language_selector" onchange="translatePage(this.value)">
+    <option value="">Selecione o Idioma</option>
+    <option value="pt">Português 🇧🇷</option>
+    <option value="en">Inglês 🇺🇸</option>
+    <option value="es">Espanhol 🇪🇸</option>
+    <option value="fr">Francês 🇫🇷</option>
+    <option value="it">Italiano 🇮🇹</option>
+</select>
+
+<div id="google_translate_element"></div>
+
+<script>
+function googleTranslateElementInit() {
+    new google.translate.TranslateElement({
+        pageLanguage: 'pt',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+        autoDisplay: false
+    }, 'google_translate_element');
+}
+
+function translatePage(lang) {
+    // Se o usuário escolher a opção vazia, não faz nada
+    if (!lang) return;
+
+    // Busca o seletor padrão que o Google cria dentro da div escondida
+    const el = document.querySelector(".goog-te-combo");
+    
+    if (el) {
+        el.value = lang;
+        // Dispara o evento de mudança para o Google detectar a troca
+        el.dispatchEvent(new Event('change'));
+    } else {
+        console.error("O tradutor ainda não foi carregado.");
+    }
+}
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+
+
+            </nav>
+
+             <img class="Imagens"    src="photo/icons/gitHub.png" alt="GitHub">
+            
+             <img class="Imagens2" src="photo/icons/linkedim-removebg-preview.png" alt="Linkedin">
+        </header>
+
+    
+        <section class="templete">
+            <h1>Hey, I'm Rakelly</h1>
+            <p>A UI/UX & FRONT-END DEVELOPER
+                Sou uma entusiasta de tecnologia apaixonada por unir a estética do UI/UX Design com a eficiência do desenvolvimento Front-End. Meu objetivo é criar interfaces que não sejam apenas bonitas, mas que resolvam problemas reais e proporcionem uma navegação fluida para o usuário
+            </p>
+            <button type="button" id="button">Mais Sobre</button>
+        </section>
+
+        <section class="cards-container">
+            <h2>Projetos</h2>
+            <div class="grid-projetos">
+                <article class="card">
+                    <img src="photo/ONG Beneficiente.png" alt="ONG">
+                    <h3>PROJETO 1</h3>
+                    <p>Plataforma desenvolvida para conectar doadores a causas sociais, com foco em usabilidade e transparência</p>
+                    <button class="btn-card">Visualizar</button>
+                </article>
+
+                <article class="card">
+                    <img src="photo/devFlix.png" alt="devFlix">
+                    <h3>PROJETO 2</h3>
+                    <p>Um clone ou sistema de streaming focado em desenvolvedores.</p>
+                    <button class="btn-card">Visualizar</button>
+                </article>
+
+                <article class="card">
+                    <img src="photo/login.png" alt="Página de login">
+                    <h3>PROJETO 3</h3>
+                    <p>Interface de login moderna com foco em experiência do usuário.</p>
+                    <button class="btn-card">Visualizar</button>
+                </article>
+
+                <article class="card">
+                    <img src="photo/conecta.png" alt="ConectaSenac">
+                    <h3>PROJETO 4</h3>
+                    <p>Plataforma de conexão desenvolvida para o Senac.</p>
+                    <button class="btn-card">Visualizar</button>
+                </article>
+            </div>
+        </section>
+
+     <section class="about-section">
+    <h3>About Me</h3>
+    
+    <div class="timeline-container">
+        <div class="timeline-line"></div>
+        
+        <div class="timeline-grid">
+            <div class="timeline-item">
+                <span class="dot"></span>
+                <span class="year">2023</span>
+                <p class="description">Inicio da minha jornada aprebdebdo a mexer no WordPress e no Elementor</p>
+            </div>
+            <div class="timeline-item">
+                <span class="dot"></span>
+                <span class="year">2024</span>
+                <p class="description">Comecei apremder sobre UI/UX.</p>
+            </div>
+            <div class="timeline-item">
+                <span class="dot"></span>
+                <span class="year">2025</span>
+                <p class="description">Entrei no curso Desenvolvimento WEB do SENAC</p>
+            </div>
+            <div class="timeline-item">
+                <span class="dot"></span>
+                <span class="year">2026</span>
+                <p class="description">Continuo no curso agora mais experiente em programação.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <footer class="footer-custom">
+    <div class="footer-group">
+        <p class="label">Meu contato:</p>
+        <p class="info">12 988888888</p>
+    </div>
+
+    <div class="footer-group">
+        <p class="label">Email:</p>
+        <p class="info">xxx@xyz.com</p>
+    </div>
+
+    <div class="footer-social">
+        <img src="photo/icons/gitHub.png" alt="GitHub">
+        <img src="photo/icons/linkedim-removebg-preview.png" alt="Linkedin">
+        <img src="photo/icons/figma.png" alt="Figma">
+    </div>
+</footer>
+</body>
+</html>
